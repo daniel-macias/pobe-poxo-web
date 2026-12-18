@@ -14,7 +14,7 @@ export default function Home() {
   const { t } = useLanguage();
   return (
     <div className="home flex min-h-screen flex-col">
-      <div className="g-wrap flex w-full justify-end pt-5"><LanguageSwitch /></div>
+      <div className="home-topbar g-wrap flex w-full justify-end pt-5"><LanguageSwitch /></div>
       <main className="g-wrap g-grid home-hero flex-1">
         {/* A lens around the logo: even hairlines, one heavy grey band and two
             gauge arcs. The paper core is wider than the logo, so nothing crops it.

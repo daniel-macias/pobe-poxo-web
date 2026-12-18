@@ -86,6 +86,13 @@ and must look like the work of the same designer as Macicola, not like the same 
 All existing content, links, navigation, functionality, localization, SEO metadata,
 analytics, legal notices, human contributor credits and third-party licence notices.
 
+The one exception is the global footer's own ownership line: the footer is a signature,
+not a declaration. Remove the © symbol and "All rights reserved" (and translations such
+as "Todos los derechos reservados") from it in every language, keep the brand name or
+logo, and don't replace them with a copyleft notice or any other intellectual-property
+statement. Keep an existing Copyfarleft page and its footer link, and keep required
+third-party notices and project licences. See `BRAND_GUIDELINES.md`, "Footers".
+
 ### Quality bar
 
 - Works on desktop and mobile. Check 375px especially, with no horizontal overflow

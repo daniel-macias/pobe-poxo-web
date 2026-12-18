@@ -87,6 +87,9 @@ These come from the Macicola redesign, including what was tried and taken back o
     hairline rings confined to the header and a single pink accent.
 11. **Simplicity over decoration without purpose.** If an element doesn't compose, carry
     meaning or guide the eye, remove it.
+12. **The footer is a signature.** The brand's name or logo, an optional short descriptor
+    or year, and no ©, "All rights reserved" or other ownership statement. See
+    [BRAND_GUIDELINES.md](BRAND_GUIDELINES.md#footers-a-signature-not-a-declaration).
 
 ## Accessibility and performance (non-negotiable)
 

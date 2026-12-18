@@ -10,7 +10,7 @@ export const projectContext: Record<string, { status: string; work: string }> = 
     work: "An interactive map explorer and a Go API for importing and querying geographic data.",
   },
   "Rug Pull Simulator": {
-    status: "Released · experimental game",
+    status: "Released",
     work: "A playable market simulation with changing coin values, news events, and a cash-out decision.",
   },
   Animaléctrica: {

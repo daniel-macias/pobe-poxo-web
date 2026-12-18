@@ -23,6 +23,25 @@ make it. Often the answer is a different composition built from the same parts.
 Pink is **Macicola's**. It must not appear on the other two sites as a default or a
 leftover.
 
+## Footers: a signature, not a declaration
+
+All three sites follow one convention. The global footer signs the page; it doesn't claim
+ownership.
+
+- **Keep:** the brand's name or logo as it already appears, plus an optional short
+  descriptor in the site's own voice. A year is optional: use it only if it works
+  visually.
+- **Leave out:** the copyright symbol (©), "All rights reserved", "Todos los derechos
+  reservados" and any other ownership or intellectual-property statement, in every
+  language.
+- **Don't swap in a copyleft notice.** A copyleft mark is not a footer replacement. Where
+  a site already has a Copyfarleft page (Macicola's /copyfarleft), keep that page and its
+  existing footer link, and say nothing more in the footer.
+- **Always preserve** legally required third-party notices, attributions and existing
+  project licences, wherever they already live.
+- Apply it to every page and every supported language at once. The footer is shared, so
+  there should be one footer, not per-page variants.
+
 ## Macicola: macicola.com
 
 **Character:** playful, artistic, expressive, experimental. A tiny personal game studio.
