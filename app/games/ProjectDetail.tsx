@@ -7,6 +7,8 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeft, faArrowUpRightFromSquare } from "@fortawesome/free-solid-svg-icons";
 import { projectContext } from "@/lib/project-context";
 import PageShell from "@/components/PageShell";
+import { ExpressiveTitle } from "@design-system/react/ExpressiveTitle";
+import { Reveal } from "@design-system/react/Reveal";
 
 type ProjectLink = {
   label: string;
@@ -42,54 +44,56 @@ export default function ProjectDetail({
   const context = projectContext[title];
   return (
     <PageShell>
-      <article className="page-container">
-        <Link href="/games" className="inline-flex items-center gap-2 text-sm text-neutral-500 transition hover:text-neutral-900">
+      <article className="g-wrap py-14 sm:py-20">
+        <Link href="/games" className="inline-flex items-center gap-2 text-sm text-[color:var(--g-muted)] transition hover:text-[color:var(--g-ink)]">
           <FontAwesomeIcon icon={faArrowLeft} className="h-3 w-3" /> {t("Back to projects")}
         </Link>
 
-        <div className="mt-10 grid gap-10 border-b border-neutral-200 pb-12 md:grid-cols-[1fr_1.15fr] md:items-center">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-400">
+        <div className="g-grid detail-head mt-10 pb-14" style={{ borderBottom: "var(--g-rule)" }}>
+          <div className="detail-head__text">
+            <p className="g-label g-label--muted">
               {t(type)} · {year}
             </p>
-            <h1 className="page-title">{title}</h1>
-            {context && <p className="mt-3 text-sm text-neutral-600">{t(context.status)}</p>}
-            <div className="mt-6 space-y-4 leading-7 text-neutral-600">
+            <ExpressiveTitle as="h1" animate="load" className="detail-title" lines={[{ text: title, tone: "morph" }]} />
+            {context && <p className="g-label mt-5">{t(context.status)}</p>}
+            <div className="pp-body mt-6 space-y-4">
               {description.map((paragraph) => <p key={paragraph}>{t(paragraph)}</p>)}
             </div>
             {context && (
-              <section className="mt-6 border-l-2 border-pink-300 pl-4">
+              <section className="pp-note mt-6">
                 <h2 className="text-sm font-semibold">{t("Our work")}</h2>
-                <p className="mt-1 text-sm leading-6 text-neutral-600">{t(context.work)}</p>
+                <p className="mt-1 text-sm leading-6 text-[color:var(--g-text)]">{t(context.work)}</p>
               </section>
             )}
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap gap-3">
               {links.map((link) => (
-                <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-neutral-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-neutral-700">
+                <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className="pp-action">
                   {t(link.label)} <FontAwesomeIcon icon={faArrowUpRightFromSquare} className="h-3 w-3 shrink-0" />
                 </a>
               ))}
             </div>
           </div>
 
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-100">
-            <Image src={hero} alt={`${t("Preview")}: ${title}`} fill priority sizes="(min-width: 768px) 48vw, 100vw" className={portrait ? "object-contain p-10" : "object-cover"} />
+          <div className="pp-plate detail-head__art">
+            <Image src={hero} alt={`${t("Preview")}: ${title}`} fill priority sizes="(min-width: 900px) 50vw, 100vw" className={portrait ? "object-contain p-10" : "object-cover"} />
           </div>
         </div>
 
-        <section className="grid gap-8 py-12 md:grid-cols-[220px_1fr]">
-          <div>
-            <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-400">{t("Made with")}</h2>
-            <p className="mt-3 text-sm leading-6 text-neutral-600">{technologies.join(" · ")}</p>
+        <Reveal as="section" className="grid gap-8 py-14 md:grid-cols-[220px_1fr]">
+          <div className="g-rise">
+            <h2 className="g-label g-label--muted">{t("Made with")}</h2>
+            <ul className="mt-4 pp-index">
+              {technologies.map((technology) => <li key={technology} className="py-2 text-sm font-medium">{technology}</li>)}
+            </ul>
           </div>
-          <div className={portrait ? "grid grid-cols-2 gap-4 sm:grid-cols-4" : "grid gap-5 sm:grid-cols-2"}>
+          <div className={`g-rise ${portrait ? "grid grid-cols-2 gap-4 sm:grid-cols-4" : "grid gap-5 sm:grid-cols-2"}`} style={{ "--g-rise-delay": ".12s" } as React.CSSProperties}>
             {screenshots.map((screenshot, index) => (
-              <div key={screenshot} className={`relative overflow-hidden rounded-xl border border-neutral-200 bg-neutral-100 ${portrait ? "aspect-[9/16]" : `aspect-[4/3] ${!equalScreenshots && index === 0 ? "sm:col-span-2" : ""}`}`}>
+              <div key={screenshot} className={`pp-plate ${portrait ? "aspect-[9/16]" : `aspect-[4/3] ${!equalScreenshots && index === 0 ? "sm:col-span-2" : ""}`}`}>
                 <Image src={screenshot} alt={`${t("Screenshot")} ${index + 1}: ${title}`} fill sizes={portrait ? "(min-width: 640px) 20vw, 45vw" : "(min-width: 640px) 60vw, 100vw"} className={portrait ? "object-cover" : "object-contain"} />
               </div>
             ))}
           </div>
-        </section>
+        </Reveal>
       </article>
     </PageShell>
   );

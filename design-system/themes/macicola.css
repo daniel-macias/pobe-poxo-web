@@ -1,0 +1,33 @@
+/*
+ * Macicola: playful, artistic, expressive, experimental.
+ * This is the theme the live macicola.com site loads. Load it after tokens.css.
+ *
+ * Fonts are loaded by the site (next/font) and exposed as
+ * --font-display (Bricolage Grotesque, variable: opsz + wdth),
+ * --font-outline (Archivo Black), --font-inter, --font-merriweather.
+ */
+:root {
+  /* Surfaces and text */
+  --g-paper: #F8F6F2;
+  --g-paper-2: #EEEAE4;
+  --g-ink: #262626;
+  --g-ink-strong: #171717;
+  --g-text: #525252;
+  --g-muted: #737373;
+  --g-line: rgba(0, 0, 0, .1);
+
+  /* Accents: Macicola pink. Pink belongs to this brand only. */
+  --g-accent: #F472B6;          /* bands, rules, CTA fill — never body text */
+  --g-accent-2: #e4aac7;        /* alternate bands, row hover tint */
+  --g-accent-strong: #a83170;   /* pink that passes contrast as text */
+  --g-accent-hover: #9b376a;    /* link hover */
+  --g-on-accent: #171717;
+  --g-focus: #a83170;
+
+  /* Typography */
+  --g-font-text: var(--font-inter), sans-serif;
+  --g-font-serif: var(--font-merriweather), Georgia, serif;
+  --g-display: var(--font-display), "Arial Black", Impact, sans-serif;
+  --g-display-outline: var(--font-outline), "Arial Black", Impact, sans-serif;
+  --g-display-axes: "wdth" 75, "opsz" 96; /* condensed, poster optical size */
+}

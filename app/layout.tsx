@@ -2,8 +2,12 @@ import { cookies } from "next/headers";
 import LanguageProvider from "@/components/LanguageProvider";
 import spanish from "@/lib/es.json";
 import { Inter } from "next/font/google";
+import { MotionProvider } from "@design-system/react/MotionProvider";
+import "@design-system/styles/tokens.css";
+import "@design-system/themes/pobepoxo.css";
+import "@design-system/styles/graphic.css";
 import "./globals.css";
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter" });
 const imageUrl = "/assets/og_banner.png"; // Updated to the OG banner image
 const faviconUrl = "/icon.png"; // Favicon image
 
@@ -44,7 +48,7 @@ export default function RootLayout({
 
         {/* Fonts */}
         <link
-          href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Merriweather:wght@400;600;700&display=swap"
           rel="stylesheet"
         />
 
@@ -79,7 +83,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={inter.className}><LanguageProvider initialLanguage={language}>{children}</LanguageProvider></body>
+      <body className={`${inter.variable} ${inter.className}`}><LanguageProvider initialLanguage={language}><MotionProvider>{children}</MotionProvider></LanguageProvider></body>
     </html>
   );
 }

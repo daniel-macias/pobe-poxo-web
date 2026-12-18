@@ -1,0 +1,67 @@
+/*
+ * Pobe Poxo: institutional, independent, technical, with an artistic hand.
+ * The theme pobepoxo.com loads after tokens.css.
+ *
+ * Palette: taken from the animated logo (brush-ink black, the cat's grey
+ * markings) and the site's existing warm paper and neutral greys. Ink on paper
+ * with one grey is the identity; there is no hue accent, and no pink.
+ *
+ * Fonts are loaded by the site:
+ *   --font-inter (next/font): body, navigation, UI.
+ *   Merriweather (Google Fonts link): statements and long-form reading.
+ *   Archivo at width 125, weight 800 (Google Fonts link, a static instance):
+ *     display and outlines. Static, so outlined letters have clean contours.
+ */
+:root {
+  /* Surfaces and text */
+  --g-paper: #f8f6f2;          /* the site's existing paper */
+  --g-paper-2: #eeeae4;        /* the site's existing quiet band */
+  --g-ink: #141414;            /* the logo's brush ink */
+  --g-ink-strong: #0a0a0a;
+  --g-text: #4a4a4a;           /* 8.5:1 on paper */
+  --g-muted: #6b6b6b;          /* 5.1:1 on paper */
+  --g-line: rgba(20, 20, 20, .14);
+
+  /* Accents: ink and the logo's grey. Roles, not hues. */
+  --g-accent: #141414;         /* the one heavy band, rules, CTA fill */
+  --g-accent-2: #d8d8d8;       /* the cat's grey markings: soft bands, tints */
+  --g-accent-strong: #141414;  /* accent as text */
+  --g-accent-hover: #4a4a4a;
+  --g-on-accent: #f8f6f2;
+  --g-focus: #141414;
+
+  /* Typography */
+  --g-font-text: var(--font-inter), system-ui, sans-serif;
+  --g-font-serif: "Merriweather", Georgia, serif;
+  --g-display: "Archivo", "Arial Black", sans-serif;
+  --g-display-outline: "Archivo", "Arial Black", sans-serif;
+  --g-display-weight: 800;
+  --g-outline-weight: 800;
+  --g-display-axes: normal;    /* width comes from the static instance */
+  --g-display-leading: .9;     /* wide letters need a little more air */
+  --g-display-tracking: -.02em;
+  --g-outline-tracking: -.015em;
+  --g-stroke: max(1.25px, .016em);      /* precise, drafting-pen outlines */
+  --g-stroke-fine: max(1px, .012em);
+
+  /* Wide face: the display scale sits lower than Macicola's condensed one. */
+  --g-display-xxl: clamp(3.4rem, 13vw, 11rem);
+  --g-display-xl: clamp(3rem, 9.5vw, 8.5rem);
+  --g-display-l: clamp(2.6rem, 7.5vw, 6.2rem);
+  --g-display-m: clamp(2.4rem, 6vw, 5rem);
+  --g-display-s: clamp(2.2rem, 5vw, 4.2rem);
+  --g-display-xs: clamp(1.9rem, 3.8vw, 3.1rem);
+  --g-display-xxs: clamp(1.4rem, 2.6vw, 2rem);
+
+  /* Labels: tighter, more technical */
+  --g-label-tracking: .16em;
+  --g-label-rule-width: 20px;
+
+  /* Character */
+  --g-max: 1080px;
+  --g-motion-intensity: .7;    /* crisp, moderate: the logo is the main animation */
+  --g-rise-distance: 20px;
+  --g-grain-opacity: 0;        /* off */
+  --g-ring-hover-scale: 1.02;
+  --g-ring-stagger: 30ms;
+}

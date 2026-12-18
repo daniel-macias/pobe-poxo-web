@@ -5,31 +5,58 @@ import AnimatedLogo from "@/components/AnimatedLogo";
 import SiteFooter from "@/components/SiteFooter";
 import Link from "next/link";
 import LanguageSwitch from "@/components/LanguageSwitch";
+import { ConcentricCircles } from "@design-system/react/ConcentricCircles";
+import { ExpressiveTitle } from "@design-system/react/ExpressiveTitle";
+
+const INK = "var(--g-ink)", SOFT = "var(--g-accent-2)";
 
 export default function Home() {
   const { t } = useLanguage();
   return (
-    <>
-
-      <div className="flex min-h-screen flex-col">
-      <div className="mx-auto flex w-full max-w-5xl justify-end px-6 pt-5"><LanguageSwitch /></div>
-      <main className="flex flex-1 flex-col items-center justify-center px-6 py-14">
-        <div className="flex flex-col items-center">
+    <div className="home flex min-h-screen flex-col">
+      <div className="g-wrap flex w-full justify-end pt-5"><LanguageSwitch /></div>
+      <main className="g-wrap g-grid home-hero flex-1">
+        {/* A lens around the logo: even hairlines, one heavy grey band and two
+            gauge arcs. The paper core is wider than the logo, so nothing crops it.
+            The logo itself is untouched and sits outside the decorative layer. */}
+        <div className="home-hero__mark">
+          <ConcentricCircles
+            variant="rings"
+            size="calc(var(--logo-w) * 1.62)"
+            count={11}
+            core={72}
+            steps={[2.6]}
+            weights={[0.22, 0.22, 0.22, 2.4, 0.22, 0.22, 0.9, 0.22, 0.22, 0.22, 0.22]}
+            palette={[INK, INK, INK, SOFT, INK, INK, INK, INK, INK, INK, INK]}
+            arcs={[1, 1, 0.24, 1, 1, 1, 0.58, 1, 1, 1, 1]}
+          />
           <AnimatedLogo />
-          <div className="text-center">
-            <h1 className="text-3xl font-bold text-gray-900 font-merriweather">Pobe Poxo</h1>
-            <p className="mt-2 text-sm tracking-wide text-neutral-500" aria-label={`${t("Pronunciation")}: /ˈpo.βe ˈpo.tʃo/`}>/ˈpo.βe ˈpo.tʃo/</p>
-            <p className="mt-2 max-w-sm text-lg text-gray-600 font-merriweather">{t("Art, games & interactive things.")}</p>
-            <div className="mx-auto mt-6 grid w-64 grid-cols-3 items-center border-t border-neutral-900/10 pt-5 text-center">
-              <Link href="/about" className="text-lg text-gray-700 hover:text-black">{t("About")}</Link>
-              <Link href="/games" className="text-lg text-gray-700 hover:text-black">{t("Games")}</Link>
-              <Link href="/contact" className="text-lg text-gray-700 hover:text-black">{t("Contact")}</Link>
-            </div>
-          </div>
+        </div>
+
+        <div className="home-hero__text">
+          <ExpressiveTitle
+            as="h1"
+            animate="load"
+            label="Pobe Poxo"
+            className="home-hero__title"
+            lines={[
+              { text: "Pobe", tone: "solid", upper: true },
+              { text: "Poxo", tone: "outline", upper: true, shift: "0.5em" },
+            ]}
+          />
+          <p className="g-label g-label--muted pp-ipa mt-6" aria-label={`${t("Pronunciation")}: /ˈpo.βe ˈpo.tʃo/`}>/ˈpo.βe ˈpo.tʃo/</p>
+          <p className="pp-statement mt-4 max-w-sm text-lg leading-8">{t("Art, games & interactive things.")}</p>
+          <nav aria-label={t("Main navigation")} className="home-index pp-index">
+            {[{ href: "/about", label: "About" }, { href: "/games", label: "Games" }, { href: "/contact", label: "Contact" }].map(({ href, label }) => (
+              <Link key={href} href={href} className="pp-display">
+                <span className="pp-index-word">{t(label)}</span>
+                <span className="pp-arrow" aria-hidden="true">→</span>
+              </Link>
+            ))}
+          </nav>
         </div>
       </main>
       <SiteFooter />
-      </div>
-    </>
+    </div>
   );
 }

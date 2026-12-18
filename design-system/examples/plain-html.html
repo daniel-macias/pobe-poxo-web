@@ -1,0 +1,125 @@
+<!doctype html>
+<!--
+  The graphic language without React or a build step.
+  Open this file directly in a browser. It uses the neutral default tokens, with a tiny
+  inline theme, to show that nothing depends on Macicola's palette.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Graphic language: plain HTML example</title>
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/graphic.css">
+  <style>
+    /* A brand theme would live in themes/<brand>.css. Only what differs is set. */
+    :root { --g-accent: #2f6f5e; --g-accent-2: #b9d3c9; --g-accent-strong: #1f4f42; }
+
+    body { margin: 0; background: var(--g-paper); color: var(--g-ink); font: 16px/1.8 var(--g-font-text); }
+    main { overflow: clip; }                       /* circles are cropped, never scroll */
+    p { color: var(--g-text); }
+
+    .hero .g-poster__inner { min-height: 90svh; display: grid; align-items: center; padding-block: 96px; }
+    .hero__title { --g-title-size: var(--g-display-xl); position: relative; z-index: 2; }
+
+    .spread { align-items: center; padding-block: 72px; }
+    .spread__art { grid-column: 1 / span 7; position: relative; aspect-ratio: 1; }
+    .spread__text { grid-column: 8 / span 5; position: relative; z-index: 2; --g-rise-delay: .2s; }
+    .spread__title { margin: 16px 0 12px; font-size: var(--g-display-xs); line-height: .9; }
+    @media (max-width: 899px) {
+      .spread { grid-template-columns: 1fr; }
+      .spread__art, .spread__text { grid-column: 1; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <!-- PosterSection: backdrop + measure + corner labels -->
+  <section class="g-poster hero" aria-label="Introduction">
+    <div class="g-poster__backdrop" aria-hidden="true">
+      <!-- ConcentricCircles, "bands": filled discs, outermost first, irregular steps.
+           Units: outer radius = 100. One partial arc (stroke-dasharray) for drift. -->
+      <div class="g-circles g-circles--intro" data-drift="14" style="--g-size: clamp(520px, 90vw, 1000px); --g-x: 78%; --g-y: 50%;">
+        <div class="g-circles__frame">
+          <svg class="g-circles__svg" viewBox="-100 -100 200 200">
+            <circle class="g-circles__ring" style="--i:0" r="100" fill="var(--g-accent)"/>
+            <circle class="g-circles__ring" style="--i:1" r="90" fill="var(--g-paper)"/>
+            <circle class="g-circles__ring" style="--i:2" r="87.5" fill="var(--g-accent-2)"/>
+            <circle class="g-circles__ring" style="--i:3" r="80.5" fill="var(--g-paper)"/>
+            <circle class="g-circles__ring" style="--i:4" r="78.5" fill="var(--g-accent)"/>
+            <circle class="g-circles__ring" style="--i:5" r="67.5" fill="var(--g-paper)"/>
+            <circle class="g-circles__ring" style="--i:6" r="63.4" fill="none" stroke="var(--g-accent-strong)" stroke-width="2.2" pathLength="1" stroke-dasharray="0.62 0.38" transform="rotate(42)"/>
+            <circle class="g-circles__ring" style="--i:7" r="62.3" fill="var(--g-paper-2)"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="g-poster__inner">
+      <div class="g-poster__meta g-poster__meta--top">
+        <div><p class="g-label">A real descriptor</p></div>
+        <div><p class="g-label g-label--muted">Est. place · discipline</p></div>
+      </div>
+
+      <!-- ExpressiveTitle: plain text for screen readers, decorated lines hidden -->
+      <h1 class="g-title hero__title" data-animate="load">
+        <span class="g-sr">Studio name, subtitle</span>
+        <span class="g-title__art" aria-hidden="true">
+          <span class="g-line g-line--solid g-line--upper g-anim" style="--li:0">Studio</span>
+          <span class="g-line g-line--outline g-anim" style="--li:1; --scale:.42; --shift:1.1em">a subtitle</span>
+          <span class="g-line g-line--accent g-line--upper g-anim" style="--li:2; --scale:.62">name</span>
+        </span>
+      </h1>
+    </div>
+  </section>
+
+  <!-- A spread on the 12-column grid, with a reveal host and .g-rise items -->
+  <article class="g-wrap g-grid g-ring-host spread" data-reveal>
+    <div class="spread__art g-rise">
+      <!-- ConcentricCircles, "rings": alternating heavy and hairline strokes -->
+      <div class="g-circles" data-drift="16" style="--g-size: 120%; --g-x: 50%; --g-y: 50%;">
+        <div class="g-circles__frame">
+          <svg class="g-circles__svg" viewBox="-100 -100 200 200">
+            <circle class="g-circles__ring" r="97.5" fill="none" stroke="var(--g-accent)" stroke-width="5"/>
+            <circle class="g-circles__ring" r="88" fill="none" stroke="var(--g-ink)" stroke-width="0.5"/>
+            <circle class="g-circles__ring" r="80" fill="none" stroke="var(--g-accent-2)" stroke-width="3" pathLength="1" stroke-dasharray="0.45 0.55" transform="rotate(67)"/>
+            <circle class="g-circles__ring" r="71" fill="none" stroke="var(--g-ink)" stroke-width="1"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="spread__text g-rise">
+      <p class="g-label g-label--rule">Genre or status</p>
+      <h2 class="spread__title g-display">Work title</h2>
+      <p>One meaningful sentence about the work. Body text stays plain and readable.</p>
+    </div>
+  </article>
+</main>
+
+<script>
+  // MotionProvider: hidden "before" states apply only once this runs.
+  document.documentElement.classList.add("g-motion");
+
+  // useReveal: mark [data-reveal] hosts once they are in view.
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.setAttribute("data-inview", ""); io.unobserve(e.target); }
+  }), { threshold: 0.25 });
+  document.querySelectorAll("[data-reveal]").forEach(el => io.observe(el));
+
+  // useScrollDrift: rotate circles slightly as they pass through the viewport.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const drifting = [...document.querySelectorAll(".g-circles[data-drift]")];
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      for (const el of drifting) {
+        const box = el.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (innerHeight - box.top) / (innerHeight + box.height)));
+        el.querySelector("svg").style.setProperty("--g-drift", ((p * 2 - 1) * el.dataset.drift).toFixed(2) + "deg");
+      }
+    };
+    addEventListener("scroll", () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
+    update();
+  }
+</script>
+</body>
+</html>

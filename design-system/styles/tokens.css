@@ -1,0 +1,108 @@
+/*
+ * Design tokens: the shared visual language.
+ *
+ * These defaults are deliberately brand-neutral (warm paper, near-black ink,
+ * a sober slate accent). A brand never edits this file: it loads a theme after
+ * it that overrides only what differs. See themes/ and DESIGN_TOKENS.md.
+ *
+ * All tokens use the `--g-` prefix ("graphic") so they never collide with a
+ * site's own variables or a CSS framework's.
+ */
+:root {
+  /* ── Colour: surfaces and text ───────────────────────────────── */
+  --g-paper: #f5f2ec;          /* page background */
+  --g-paper-2: #e9e4db;        /* alternate surface: art plates, quiet bands */
+  --g-ink: #1d1c1a;            /* foreground: display type, outlines, rules */
+  --g-ink-strong: #111;        /* serif headings, text on an accent fill */
+  --g-text: #4d4a45;           /* body copy */
+  --g-muted: #6b6862;          /* secondary text, captions, labels */
+  --g-line: rgba(0, 0, 0, .1); /* hairlines between sections and rows */
+
+  /* ── Colour: accents (semantic, never named after a hue) ─────── */
+  --g-accent: #3b5b8c;         /* primary accent: ring bands, rules, CTA fills */
+  --g-accent-2: #a9b8cf;       /* secondary accent: alternate rings, tints */
+  --g-accent-strong: #2a4470;  /* accent that passes contrast as text */
+  --g-accent-hover: var(--g-accent-strong); /* link hover */
+  --g-on-accent: var(--g-ink-strong);       /* text on an --g-accent fill */
+  --g-focus: var(--g-accent-strong);        /* focus ring */
+  /* Primary call to action (Wishlist, Play demo). Resolved here at :root, so a
+     section that re-themes --g-accent locally keeps the brand's action colour. */
+  --g-action: var(--g-accent);
+  --g-on-action: var(--g-on-accent);
+
+  /* ── Typography: families ────────────────────────────────────── */
+  --g-font-text: system-ui, sans-serif;     /* body, navigation, UI */
+  --g-font-serif: Georgia, serif;           /* long-form reading, statements */
+  --g-display: "Arial Black", Impact, sans-serif;
+  /* Outlined type needs a face without overlapping contours, or the stroke shows them. */
+  --g-display-outline: "Arial Black", Impact, sans-serif;
+
+  /* ── Typography: weights and axes ────────────────────────────── */
+  --g-display-weight: 800;
+  --g-display-axes: normal;     /* e.g. "wdth" 75, "opsz" 96 for a variable face */
+  --g-outline-weight: 400;
+  --g-display-leading: .84;     /* stacked poster lines sit tight */
+  --g-display-tracking: -.012em;
+  --g-outline-tracking: -.02em;
+
+  /* ── Typography: outline thickness ───────────────────────────── */
+  --g-stroke: max(1.5px, .022em);       /* outlined display lines */
+  --g-stroke-fine: max(1.25px, .016em); /* outlined words inside solid type */
+  /* --g-outline-color is optional and left undefined: outlines fall back to the
+     nearest --g-ink, so a section that re-themes its ink re-colours them too. */
+
+  /* ── Typography: display scale (fluid, by role) ──────────────── */
+  --g-display-xxl: clamp(5rem, 22vw, 17rem);      /* one-word page poster */
+  --g-display-xl: clamp(4.5rem, 13.5vw, 12rem);   /* homepage hero */
+  --g-display-l: clamp(3.25rem, 11vw, 8.5rem);    /* section heading */
+  --g-display-m: clamp(3.4rem, 8.5vw, 6.8rem);    /* showcase title */
+  --g-display-s: clamp(3.2rem, 6.6vw, 5.4rem);    /* featured item title */
+  --g-display-xs: clamp(2.6rem, 5vw, 4rem);       /* spread title */
+  --g-display-xxs: clamp(1.9rem, 3.4vw, 2.6rem);  /* index row title */
+  --g-title-size: clamp(3rem, 10vw, 9rem);        /* ExpressiveTitle default */
+
+  /* ── Typography: editorial labels ────────────────────────────── */
+  --g-label-size: 11px;
+  --g-label-weight: 600;
+  --g-label-tracking: .2em;
+  --g-label-rule-width: 28px;
+
+  /* ── Layout ──────────────────────────────────────────────────── */
+  --g-max: 1024px;        /* content width */
+  --g-gutter: 24px;       /* page side padding */
+  --g-cols: 12;           /* .g-grid columns */
+  --g-col-gap: 24px;
+  --g-meta-inset: 32px;   /* corner labels' distance from a poster edge */
+
+  /* ── Borders ─────────────────────────────────────────────────── */
+  --g-rule: 1px solid var(--g-line);
+  --g-rule-strong: 2px solid var(--g-ink);
+  --g-rule-accent: 2px solid var(--g-accent);
+  --g-radius-pill: 99px;  /* the only radius in the system: buttons, toggles */
+
+  /* ── Concentric circles ──────────────────────────────────────── */
+  --g-ring-opacity: 1;          /* whole composition; lower it for quiet pages */
+  --g-ring-hover-scale: 1.04;   /* rings swell when their .g-ring-host is hovered */
+  --g-ring-stagger: 40ms;       /* delay between rings opening on reveal */
+
+  /* ── Motion ──────────────────────────────────────────────────── */
+  --g-ease: cubic-bezier(.2, .75, .15, 1);
+  --g-dur-quick: .25s;    /* buttons, colour */
+  --g-dur-hover: .45s;    /* type colour swaps */
+  --g-dur-move: .6s;      /* artwork tilt and scale */
+  --g-dur-fade: .9s;      /* reveal opacity */
+  --g-dur-rise: 1s;       /* reveal travel */
+  --g-dur-title: .95s;    /* expressive title entrance */
+  --g-dur-rings: 1.5s;    /* rings opening on load */
+  --g-motion-intensity: 1; /* 0 = still, 1 = default; scales travel and drift */
+  --g-rise-distance: 32px;
+
+  /* ── Texture ─────────────────────────────────────────────────── */
+  --g-grain-opacity: .05;
+
+  /*
+   * Responsive: CSS variables cannot be used in media queries, so breakpoints
+   * are fixed. The system uses one: compositions stack below 900px
+   * (`max-width: 899px`). Type scales are fluid between those states.
+   */
+}

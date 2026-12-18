@@ -7,6 +7,8 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import { projectContext } from "@/lib/project-context";
 import PageShell from "@/components/PageShell";
+import PageHeader from "@/components/PageHeader";
+import { Reveal } from "@design-system/react/Reveal";
 
 const projects = [
   {
@@ -43,44 +45,50 @@ const projects = [
   },
 ];
 
+const INK = "var(--g-ink)", SOFT = "var(--g-accent-2)";
+
 export default function Games() {
   const { t } = useLanguage();
   return (
     <PageShell>
+      <PageHeader
+        kicker={t("Selected work")}
+        label={t("Games & interactive things")}
+        lines={[
+          { text: t("Games"), tone: "outline", upper: true },
+          { text: t("& interactive things"), tone: "solid", scale: 0.36, shift: "0.08em" },
+        ]}
+        lede={<p className="pp-body text-base sm:text-lg">{t("Pobe Poxo is an art and interactive studio in Central America. We make playful digital experiences, useful experiments, and unusual little worlds.")}</p>}
+        rings={{
+          size: "clamp(420px, 58vw, 760px)", x: "88%", y: "46%", count: 14,
+          steps: [4], weights: [0.25, 0.25, 0.25, 0.25, 5, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 1.2, 0.25, 0.25],
+          palette: [INK, INK, INK, INK, SOFT, INK, INK, INK, INK, INK, INK, INK, INK, INK],
+          arcs: [1, 1, 1, 1, 1, 1, 0.34, 1, 1, 1, 1, 1, 1, 1], drift: 10,
+        }}
+      />
 
-      <section className="page-container">
-        <div className="max-w-2xl">
-          <p className="eyebrow">{t("Selected work")}</p>
-          <h1 className="page-title">{t("Games & interactive things")}</h1>
-          <p className="mt-5 max-w-xl text-base leading-7 text-neutral-600 sm:text-lg">
-            {t("Pobe Poxo is an art and interactive studio in Central America. We make playful digital experiences, useful experiments, and unusual little worlds.")}
-          </p>
-        </div>
-
-        <div className="mt-14 divide-y divide-neutral-200 border-y border-neutral-200">
-          {projects.map((project, index) => (
-            <article key={project.title} className="grid gap-8 py-10 md:grid-cols-[minmax(0,1fr)_minmax(320px,1.1fr)] md:items-center md:py-14">
-              <div className={index % 2 === 1 ? "md:order-2" : ""}>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-400">{t(project.type)}</p>
-                <h2 className="mt-3 text-2xl font-semibold tracking-tight font-merriweather">{project.title}</h2>
-                <p className="mt-2 text-sm text-neutral-600">{t(projectContext[project.title].status)}</p>
-                <p className="mt-4 max-w-md leading-7 text-neutral-600">{t(project.description)}</p>
-                <div className="mt-5 max-w-md border-l-2 border-pink-300 pl-4">
-                  <h3 className="text-sm font-semibold">{t("Our work")}</h3>
-                  <p className="mt-1 text-sm leading-6 text-neutral-600">{t(projectContext[project.title].work)}</p>
-                </div>
-                <Link href={project.href} className="mt-6 inline-flex border-b border-neutral-900 pb-1 text-sm font-semibold transition hover:text-neutral-500">
-                  {t("View project")} <FontAwesomeIcon icon={faArrowRight} className="ml-2 h-3 w-3" />
-                </Link>
+      <div className="g-wrap">
+        {projects.map((project, index) => (
+          <Reveal as="article" key={project.title} className={`g-grid project-row ${index % 2 === 1 ? "project-row--flip" : ""}`} style={index > 0 ? { borderTop: "var(--g-rule)" } : undefined}>
+            <Link href={project.href} aria-label={`${t("View project")}: ${project.title}`} className="pp-plate project-row__art g-rise">
+              <Image src={project.image} alt={`${t("Preview")}: ${project.title}`} fill sizes="(min-width: 900px) 58vw, 100vw" className={project.imageClassName} />
+            </Link>
+            <div className="project-row__text g-rise">
+              <p className="g-label g-label--muted">{t(project.type)}</p>
+              <h2 className="pp-display project-row__title">{project.title}</h2>
+              <p className="g-label mt-4">{t(projectContext[project.title].status)}</p>
+              <p className="pp-body mt-4">{t(project.description)}</p>
+              <div className="pp-note mt-5">
+                <h3 className="text-sm font-semibold">{t("Our work")}</h3>
+                <p className="mt-1 text-sm leading-6 text-[color:var(--g-text)]">{t(projectContext[project.title].work)}</p>
               </div>
-
-              <Link href={project.href} aria-label={`${t("View project")}: ${project.title}`} className={`relative block aspect-[4/3] overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-100 ${index % 2 === 1 ? "md:order-1" : ""}`}>
-                <Image src={project.image} alt={`${t("Preview")}: ${project.title}`} fill sizes="(min-width: 768px) 46vw, 100vw" className={`${project.imageClassName} transition duration-500 hover:scale-[1.02]`} />
+              <Link href={project.href} className="text-link mt-7">
+                {t("View project")} <FontAwesomeIcon icon={faArrowRight} className="h-3 w-3" aria-hidden="true" />
               </Link>
-            </article>
-          ))}
-        </div>
-      </section>
+            </div>
+          </Reveal>
+        ))}
+      </div>
     </PageShell>
   );
 }

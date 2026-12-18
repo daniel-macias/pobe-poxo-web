@@ -6,6 +6,8 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowRight, faArrowUpRightFromSquare } from "@fortawesome/free-solid-svg-icons";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
+import PageHeader from "@/components/PageHeader";
+import { Reveal } from "@design-system/react/Reveal";
 
 const team = [
   { name: "Gisele Castillo", role: "Production & Writing" },
@@ -13,46 +15,63 @@ const team = [
   { name: "Mario Cárcamo", role: "3D Modeling, Art & Commissions" },
 ];
 
+const INK = "var(--g-ink)", SOFT = "var(--g-accent-2)";
+
 export default function About() {
   const { t } = useLanguage();
   return (
     <PageShell>
-      <div className="page-container">
-        <section className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-20">
-          <div>
-            <p className="eyebrow">{t("About the studio")}</p>
-            <h1 className="page-title"><span className="text-neutral-900">{t("games!")}</span><br /><span className="text-neutral-600">{t("games!")}</span><br /><span className="text-neutral-400">{t("games!")}</span></h1>
+      <PageHeader
+        kicker={t("About the studio")}
+        label={[t("games!"), t("games!"), t("games!")].join(" ")}
+        lines={[
+          { text: t("games!"), tone: "solid" },
+          { text: t("games!"), tone: "outline", shift: "0.8em" },
+          { text: t("games!"), tone: "outline", shift: "1.6em" },
+        ]}
+        rings={{
+          size: "clamp(380px, 46vw, 620px)", x: "94%", y: "62%", count: 7,
+          steps: [6, 6, 6, 14, 6, 6, 6], weights: [0.3, 0.3, 0.3, 9, 0.3, 0.3, 0.3],
+          palette: [INK, INK, INK, SOFT, INK, INK, INK], arcs: [1, 1, 0.5, 1, 1, 1, 1],
+        }}
+      />
+
+      <div className="g-wrap py-14 sm:py-20">
+        <Reveal as="section" className="g-grid">
+          <div className="g-rise col-span-12 md:col-span-7">
+            <p className="pp-statement text-xl leading-9 sm:text-2xl sm:leading-10">{t("We’re Pobe Poxo, an art and interactive studio in Central America.")}</p>
           </div>
-          <div className="lg:pt-10">
-            <p className="text-xl leading-9 text-neutral-800">{t("We’re Pobe Poxo, an art and interactive studio in Central America.")}</p>
-            <p className="mt-5 leading-7 text-neutral-600">{t("We bring together writing, development, and visual art to make games, digital experiences, and playful experiments. Sometimes that means a little world to explore. Sometimes it’s a useful tool or an unusual idea worth trying.")}</p>
+          <div className="g-rise col-span-12 mt-6 md:col-span-5 md:mt-2" style={{ "--g-rise-delay": ".12s" } as React.CSSProperties}>
+            <p className="pp-body">{t("We bring together writing, development, and visual art to make games, digital experiences, and playful experiments. Sometimes that means a little world to explore. Sometimes it’s a useful tool or an unusual idea worth trying.")}</p>
             <Link href="/games" className="text-link mt-6">{t("Explore our projects")} <FontAwesomeIcon icon={faArrowRight} className="h-3 w-3" aria-hidden="true" /></Link>
           </div>
-        </section>
-        <section aria-labelledby="team-heading" className="mt-16 border-t border-neutral-900/10 pt-10 sm:mt-20">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <h2 id="team-heading" className="font-merriweather text-2xl font-bold tracking-tight">{t("The people behind it")}</h2>
-            <p className="text-sm text-neutral-500">{t("Different practices. Shared projects.")}</p>
+        </Reveal>
+
+        <section aria-labelledby="team-heading" className="mt-20 sm:mt-28">
+          <div className="flex flex-col gap-3 pb-5 sm:flex-row sm:items-end sm:justify-between">
+            <h2 id="team-heading" className="pp-display" style={{ fontSize: "var(--g-display-xs)" }}>{t("The people behind it")}</h2>
+            <p className="g-label g-label--muted">{t("Different practices. Shared projects.")}</p>
           </div>
-          <div className="mt-7 grid gap-4 md:grid-cols-3">
+          <ul className="pp-index">
             {team.map((person) => (
-              <article key={person.name} className="rounded-2xl border border-neutral-900/10 bg-white/70 p-6">
-                <h3 className="font-merriweather text-lg font-bold">{person.name}</h3>
-                <p className="mt-2 text-sm leading-6 text-neutral-600">{t(person.role)}</p>
-              </article>
+              <li key={person.name} className="team-row">
+                <h3 className="pp-display team-row__name">{person.name}</h3>
+                <p className="g-label g-label--muted">{t(person.role)}</p>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
-        <section className="mt-10 flex flex-col items-start gap-5 rounded-2xl bg-[#eeeae4] px-6 py-7 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <div><h2 className="font-merriweather text-lg font-bold">{t("Have something in mind?")}</h2><p className="mt-2 text-sm leading-6 text-neutral-600">{t("We also work on games, prototypes, and interactive software with others.")}</p></div>
+
+        <section className="mt-16 flex flex-col items-start gap-5 py-8 sm:flex-row sm:items-center sm:justify-between" style={{ borderBottom: "var(--g-rule)" }}>
+          <div><h2 className="font-merriweather text-lg font-bold">{t("Have something in mind?")}</h2><p className="pp-body mt-2 text-sm">{t("We also work on games, prototypes, and interactive software with others.")}</p></div>
           <Link href="/contact" className="text-link shrink-0">{t("Let’s talk")} <FontAwesomeIcon icon={faArrowRight} className="h-3 w-3" aria-hidden="true" /></Link>
         </section>
-        <aside aria-label={t("Macicola on YouTube")} className="mt-8">
+        <aside aria-label={t("Macicola on YouTube")} className="mt-10">
         <a href="https://www.youtube.com/@macicola" target="_blank" rel="noreferrer" className="group flex max-w-sm items-center gap-3 rounded-lg">
           <Image src="/assets/macicola_mascot.png" alt="" width={44} height={40} className="h-10 w-11 shrink-0 object-contain" />
           <span>
-            <span className="text-sm font-medium text-neutral-800 underline decoration-transparent underline-offset-4 group-hover:decoration-pink-400">{t("Check out Macicola on")} <span className="whitespace-nowrap">YouTube <FontAwesomeIcon icon={faArrowUpRightFromSquare} className="ml-1 inline-block h-3 w-3" aria-hidden="true" /></span></span>
-            <span className="mt-1 block text-xs leading-5 text-neutral-500">{t("Where we talk about some of our projects.")}</span>
+            <span className="text-sm font-medium text-neutral-800 underline decoration-transparent underline-offset-4 group-hover:decoration-neutral-900">{t("Check out Macicola on")} <span className="whitespace-nowrap">YouTube <FontAwesomeIcon icon={faArrowUpRightFromSquare} className="ml-1 inline-block h-3 w-3" aria-hidden="true" /></span></span>
+            <span className="mt-1 block text-xs leading-5 text-[color:var(--g-muted)]">{t("Where we talk about some of our projects.")}</span>
           </span>
         </a>
         </aside>

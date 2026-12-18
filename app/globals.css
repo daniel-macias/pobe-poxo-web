@@ -2,40 +2,174 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Pobe Poxo's own layouts, built on the shared graphic language.
+ * Colours and fonts come from --g-* tokens (design-system/themes/pobepoxo.css).
+ */
+
 body {
-  color: #262626;
-  background: #f8f6f2;
+  color: var(--g-ink);
+  background: var(--g-paper);
+  font-family: var(--g-font-text);
 }
 
 ::selection {
-  background: #fbcfe8;
-  color: #171717;
+  background: var(--g-accent-2);
+  color: var(--g-ink-strong);
 }
 
-a:focus-visible {
-  outline: 2px solid #a32965;
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--g-focus);
   outline-offset: 5px;
+}
+
+/* Archivo is loaded as one static instance (width 125, weight 800). */
+.g-display, .g-title, .g-outline, .g-line--outline, .g-line--morph, .pp-display {
+  font-stretch: 125%;
 }
 
 @layer components {
   .page-container {
-    @apply mx-auto w-full max-w-5xl px-6 py-14 sm:py-20;
-  }
-  .eyebrow {
-    @apply flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500;
-  }
-  .eyebrow::before {
-    content: "";
-    @apply h-px w-6 bg-pink-400;
+    @apply mx-auto w-full px-6 py-14 sm:py-20;
+    max-width: var(--g-max);
   }
   .page-title {
     overflow-wrap: anywhere;
-    @apply mt-4 font-merriweather text-4xl font-bold leading-tight tracking-tight sm:text-5xl sm:leading-tight;
+    @apply mt-4;
+    font-family: var(--g-display); font-weight: var(--g-display-weight); font-stretch: 125%;
+    font-size: var(--g-display-s); line-height: var(--g-display-leading); letter-spacing: var(--g-display-tracking);
   }
   .text-link {
-    @apply inline-flex items-center gap-3 border-b border-neutral-400 pb-1 text-sm font-semibold transition-colors hover:border-pink-400 hover:text-neutral-500;
+    @apply inline-flex items-center gap-3 pb-1 text-sm font-semibold;
+    border-bottom: 1px solid var(--g-ink);
+    transition: color var(--g-dur-quick) ease, border-color var(--g-dur-quick) ease;
   }
+  .text-link:hover { color: var(--g-accent-hover); border-color: var(--g-accent-2); }
+
+  /* The primary action: an ink pill. The system's only radius. */
+  .pp-action {
+    @apply inline-flex items-center gap-2 whitespace-nowrap px-6 py-3 text-sm font-semibold;
+    border-radius: var(--g-radius-pill);
+    background: var(--g-action);
+    color: var(--g-on-action);
+    transition: background var(--g-dur-quick) ease;
+  }
+  .pp-action:hover { background: var(--g-accent-hover); }
 }
+
+/* Display type used directly (not through ExpressiveTitle). */
+.pp-display {
+  font-family: var(--g-display);
+  font-weight: var(--g-display-weight);
+  line-height: var(--g-display-leading);
+  letter-spacing: var(--g-display-tracking);
+  color: var(--g-ink);
+}
+
+/* IPA must keep its case: uppercase would turn β into Β and ʃ into Ʃ. */
+.pp-ipa { text-transform: none; letter-spacing: .06em; font-size: 13px; }
+
+/* A plain-text measure for reading. */
+.pp-body { color: var(--g-text); line-height: 1.75; }
+.pp-statement { font-family: var(--g-font-serif); color: var(--g-ink); }
+
+/* Artwork plate: square corners, framed by a hairline, on the quiet surface. */
+.pp-plate {
+  position: relative; display: block; overflow: hidden;
+  background: var(--g-paper-2);
+  outline: 1px solid var(--g-line); outline-offset: -1px;
+}
+.pp-plate img { transition: scale var(--g-dur-move) var(--g-ease); }
+a.pp-plate:hover img { scale: 1.02; }
+
+/* An editorial note set against a vertical ink rule ("Our work"). */
+.pp-note { border-left: 2px solid var(--g-ink); padding-left: 16px; }
+
+/* Ruled index: rows separated by hairlines, a strong rule on top. */
+.pp-index { border-top: var(--g-rule-strong); }
+.pp-index > * { border-bottom: var(--g-rule); }
+
+/* ── Navigation ─────────────────────────────────────────────────── */
+.pp-nav-link {
+  @apply py-2 text-sm;
+  color: var(--g-muted);
+  border-bottom: 2px solid transparent;
+  transition: color var(--g-dur-quick) ease, border-color var(--g-dur-quick) ease;
+}
+.pp-nav-link:hover { color: var(--g-ink); border-color: var(--g-accent-2); }
+.pp-nav-link[aria-current="page"] { color: var(--g-ink); border-color: var(--g-ink); }
+
+/* ── Page headers: a poster band with a cropped dial ────────────── */
+.pp-header { overflow: clip; border-bottom: var(--g-rule); }
+.pp-header .g-poster__inner { padding-block: 64px 56px; }
+.pp-header__title { --g-title-size: var(--g-display-l); position: relative; z-index: 1; }
+.pp-header__lede { max-width: 36rem; margin-top: 28px; position: relative; z-index: 1; }
+@media (min-width: 900px) {
+  .pp-header .g-poster__inner { padding-block: 120px 88px; }
+}
+/* On small screens the dial retreats to the top corner, clear of the text. */
+@media (max-width: 899px) {
+  .pp-header .g-circles { --g-x: 96% !important; --g-y: 0% !important; --g-size: 340px !important; --g-ring-opacity: .55; }
+}
+
+/* ── Home ───────────────────────────────────────────────────────── */
+.home { overflow: clip; }
+.home-hero { align-items: center; row-gap: 40px; padding-block: 24px 64px; }
+.home-hero__mark {
+  grid-column: 1 / span 6; position: relative; display: grid; place-items: center;
+  /* The logo canvas is 340px wide at most (set by AnimatedLogo itself). */
+  --logo-w: min(340px, calc(100vw - 2rem));
+  min-height: calc(var(--logo-w) * 1.45);
+}
+/* Remove only the canvas's bottom margin so it centres on the lens. */
+.home-hero__mark canvas { position: relative; z-index: 1; margin-bottom: 0; }
+.home-hero__text { grid-column: 7 / span 6; }
+.home-hero__title { --g-title-size: var(--g-display-xl); }
+.home-index { margin-top: 40px; max-width: 26rem; }
+.home-index a {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+  padding-block: 14px; font-size: var(--g-display-xxs);
+}
+.home-index a .pp-arrow { font-family: var(--g-font-text); font-size: 1rem; color: var(--g-muted); transition: translate var(--g-dur-quick) var(--g-ease), color var(--g-dur-quick) ease; }
+.home-index a:hover .pp-arrow { translate: 4px 0; color: var(--g-ink); }
+.home-index a:hover .pp-index-word { -webkit-text-stroke: var(--g-stroke-fine) var(--g-ink); color: transparent; }
+@media (max-width: 899px) {
+  .home-hero__mark, .home-hero__text { grid-column: 1 / -1; }
+  .home-hero__text { text-align: left; }
+  .home-hero { padding-top: 0; }
+  .home-hero__mark { min-height: calc(var(--logo-w) * 1.2); }
+}
+
+/* ── Games index ────────────────────────────────────────────────── */
+.project-row { align-items: center; row-gap: 32px; padding-block: 48px; }
+.project-row__art { grid-column: 1 / span 7; aspect-ratio: 4 / 3; }
+.project-row__text { grid-column: 9 / span 4; --g-rise-delay: .12s; }
+.project-row--flip .project-row__art { grid-column: 6 / span 7; grid-row: 1; }
+.project-row--flip .project-row__text { grid-column: 1 / span 4; grid-row: 1; }
+.project-row__title { font-size: var(--g-display-xs); margin-top: 14px; }
+@media (min-width: 900px) { .project-row { padding-block: 80px; } }
+@media (max-width: 899px) {
+  .project-row__art, .project-row__text,
+  .project-row--flip .project-row__art, .project-row--flip .project-row__text { grid-column: 1 / -1; grid-row: auto; }
+}
+
+/* ── Project detail ─────────────────────────────────────────────── */
+.detail-head { align-items: center; row-gap: 40px; }
+.detail-head__text { grid-column: 1 / span 5; }
+.detail-head__art { grid-column: 7 / span 6; aspect-ratio: 4 / 3; }
+.detail-title { --g-title-size: var(--g-display-s); margin-top: 16px; }
+@media (max-width: 899px) {
+  .detail-head__text, .detail-head__art { grid-column: 1 / -1; }
+}
+
+/* ── About ──────────────────────────────────────────────────────── */
+.team-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px 24px; padding-block: 22px; }
+@media (min-width: 700px) { .team-row { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: baseline; } }
+.team-row__name { font-size: var(--g-display-xxs); }
+
+/* ── Footer ─────────────────────────────────────────────────────── */
+.pp-footer { border-top: var(--g-rule-strong); }
 
 @layer utilities {
   .text-balance {

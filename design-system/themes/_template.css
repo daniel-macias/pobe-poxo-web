@@ -1,0 +1,37 @@
+/*
+ * Brand theme template. Copy to themes/<brand>.css, load it after tokens.css,
+ * and override only what differs from the neutral defaults.
+ *
+ * Fill colours from the site's EXISTING palette (read its current CSS/theme);
+ * don't invent a new one. Then check contrast:
+ *   --g-text and --g-accent-strong on --g-paper: WCAG AA (4.5:1) minimum.
+ */
+:root {
+  /* Surfaces and text */
+  --g-paper: ;          /* page background */
+  --g-paper-2: ;        /* alternate surface */
+  --g-ink: ;            /* display type, outlines, strong rules */
+  --g-ink-strong: ;     /* serif headings, text on the accent */
+  --g-text: ;           /* body copy */
+  --g-muted: ;          /* captions, labels */
+  /* --g-line: rgba(0, 0, 0, .1); */
+
+  /* Accents: roles, not hues */
+  --g-accent: ;         /* large flat shapes: ring bands, rules, CTA fill */
+  --g-accent-2: ;       /* softer companion: alternate rings, tints */
+  --g-accent-strong: ;  /* the accent dark enough for text */
+  /* --g-accent-hover: ; --g-on-accent: ; --g-focus: ; */
+
+  /* Typography (load the fonts however the site already does) */
+  --g-font-text: ;
+  /* --g-font-serif: ; */
+  --g-display: ;
+  --g-display-outline: ;   /* a face with clean contours: test it outlined, large */
+  /* --g-display-weight: 800; --g-display-axes: normal; */
+
+  /* Character */
+  /* --g-motion-intensity: 1;   0 = still … 1 = Macicola */
+  /* --g-grain-opacity: .05;    0 = off */
+  /* --g-ring-opacity: 1; */
+  /* --g-max: 1024px; */
+}
